@@ -1,0 +1,11 @@
+{
+  "name": "MiHomeHub Mobile · 米家手机中控",
+  "short_name": "米家中控",
+  "description": "开源米家手机端控制中心 (GPL-3.0)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e1d",
+  "theme_color": "#0f1226",
+  "orientation": "portrait",
+  "icons": []
+}

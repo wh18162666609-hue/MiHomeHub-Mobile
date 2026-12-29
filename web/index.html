@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0f1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MiHomeHub Mobile · 米家手机中控</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+
+<!-- 登录页 -->
+<section id="loginView" class="view active">
+  <div class="login-box glass">
+    <div class="logo">
+      <div class="logo-icon">⌂</div>
+      <div><h1>MiHomeHub <span>Mobile</span></h1><p>开源米家手机中控 · GPL-3.0</p></div>
+    </div>
+    <div id="qrArea" class="qr-area">
+      <div class="loader" id="qrLoader"></div>
+      <img id="qrImg" alt="米家登录二维码" hidden>
+      <p id="qrHint">正在获取登录二维码…</p>
+    </div>
+    <button id="refreshQr" class="btn-primary" hidden>刷新二维码</button>
+    <p class="tip">打开<strong>米家 App</strong> → 扫一扫 → 确认登录<br>凭证仅保存在你自己的服务本机，不会上传第三方</p>
+  </div>
+</section>
+
+<!-- 主界面 -->
+<section id="mainView" class="view">
+  <header class="topbar">
+    <div>
+      <div class="brand">MiHomeHub <span>Mobile</span></div>
+      <div class="sub" id="homeName">加载中…</div>
+    </div>
+    <div class="top-actions">
+      <select id="homeSelect" class="home-select" hidden></select>
+      <button id="refreshBtn" class="icon-btn" title="刷新">↻</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div id="tabHome" class="tab-page active"></div>
+    <div id="tabDevices" class="tab-page"></div>
+    <div id="tabScenes" class="tab-page"></div>
+    <div id="tabMe" class="tab-page">
+      <div class="glass card about">
+        <h2>关于 MiHomeHub Mobile</h2>
+        <p>一个独立实现的开源米家手机端，采用 GPL-3.0 协议发布。</p>
+        <ul>
+          <li>后端基于 <a href="https://github.com/Do1e/mijia-api" target="_blank">Do1e/mijia-api</a>（GPL-3.0）</li>
+          <li>界面参考 <a href="https://github.com/Feiyudevs/MiHomeHub" target="_blank">Feiyudevs/MiHomeHub</a> 的玻璃拟态风格</li>
+          <li>与小米科技无隶属关系，米家/小米为小米科技商标</li>
+          <li>仅供个人学习使用，请遵守米家服务条款</li>
+        </ul>
+        <button id="logoutBtn" class="btn-danger">退出登录（清除本机凭证）</button>
+      </div>
+    </div>
+  </main>
+
+  <nav class="tabbar">
+    <button data-tab="Home" class="tab-btn active"><span>⌂</span>首页</button>
+    <button data-tab="Devices" class="tab-btn"><span>▦</span>设备</button>
+    <button data-tab="Scenes" class="tab-btn"><span>✦</span>智能</button>
+    <button data-tab="Me" class="tab-btn"><span>◉</span>我的</button>
+  </nav>
+</section>
+
+<!-- 设备控制面板 -->
+<div id="sheetMask" class="sheet-mask"></div>
+<div id="deviceSheet" class="sheet glass">
+  <div class="sheet-head">
+    <div><h2 id="sheetTitle">设备</h2><p id="sheetSub"></p></div>
+    <button id="sheetClose" class="icon-btn">✕</button>
+  </div>
+  <div id="sheetBody" class="sheet-body"></div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
