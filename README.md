@@ -51,6 +51,17 @@ MiHomeHub-Mobile/
 └── README.md
 ```
 
+## 获取 Android APK（GitHub Actions 免费构建）
+
+项目附带一个轻量 Android WebView 壳，可在 GitHub Actions 云端编译出可安装的 APK，无需本地安装 Android SDK：
+
+1. 打开仓库 **Actions** → 左侧 **Build Android APK** → **Run workflow** → 点绿色 **Run workflow**
+2. 等约 2–5 分钟，进入该次运行，在页面底部 **Artifacts** 下载 `MiHomeHub-Mobile-APK`
+3. 解压得到 `app-debug.apk`，传到手机安装（首次安装需允许「未知来源应用」）
+4. 首次打开 APK 会让你填写后端地址，例如 `http://192.168.1.2:18910`（电脑/NAS 上运行 `bash start.sh` 后的局域网地址，手机需与它在同一 Wi-Fi）
+
+> APK 只是连接你本地服务的客户端壳，设备控制与登录凭证仍保存在运行后端的电脑/NAS 上。家庭 IP 变动时，在 Android 系统设置中清除该应用数据即可重新填写地址。
+
 ## 致谢与声明
 
 - 米家云端 API 实现来自 [Do1e/mijia-api](https://github.com/Do1e/mijia-api)（GPL-3.0）
